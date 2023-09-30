@@ -1,3 +1,12 @@
+## 2023-09-29
+
+- Create directories, mark them as source root, inside them create packages, so any classes we create are namespaced to it
+- On creating a class, add final private fields unless you know they'll be modified, then do getter/setters. Override equals/hashcode because you dont wanna use the default equals (ref equality) when operating via Lists, Arrays, etc. and stream API. The equals overriding implementation can involve checking referential equality, if the obj is null, is the getClass matching, and finally casting it to check individual properties.
+  - For hashCode, can call `Objects.hash(field1, field2,...)`
+- When working with stream API, its nice to use `Arrays.asList(a1, a2...)` and map elements in the list to what you want to operate on. That way, reducing or doing other operations will result in the same type (cannot reduce list of employees to a number like JS). This is also where we can make use of method references to pass into these stream APIs.
+- Working with Optionals means if you call findAny or findFirst, you'll need to check its presence via `isPresent()` and `get()`.
+- Reducing is kinda weird, not as flexible as JS. For concatenating all the strings from a list of objects, I had to map em to strings (should have getter and use method refernece but w/e) and then collect into a list to using `.collect(Collectors.joining("delimiter")`
+
 ## 2023-09-12
 
 - Working with Java collections, using priority queue methods `offer` and `poll`. It implements `Comparator` interface? So constructor requires a comparator, and I pass in lambda expressions. Again, working with collections means it should contain objects as elements, not primitives. 
