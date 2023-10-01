@@ -1,3 +1,9 @@
+## 2023-10-01
+
+- Dividing two integers will result in an integer, even if stored in doubles and floats
+- Group multiple exception handlings using pipe operator
+- Using try-finally to handle stream read/write and closing on success/error
+
 ## 2023-09-29
 
 - Create directories, mark them as source root, inside them create packages, so any classes we create are namespaced to it
