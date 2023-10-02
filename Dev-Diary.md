@@ -1,7 +1,6 @@
 ## 2023-10-02
 
 - When creating lazy singletons, the instance field is volatile, preventing thread-local caching and thus allowing many threads to see the correct initialized instance. The getter checks for null, but also uses the `synchronized (LazySingleton.class)` block to check and instantiate it. 
-- With private static or private instance field variables, they're somehow able to be referenced outside the class within the same package.
 
 ## 2023-10-01
 
