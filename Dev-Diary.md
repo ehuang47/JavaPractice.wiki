@@ -1,7 +1,7 @@
 ## 2023-10-16
 
 - Having issues with setting up Tomcat with IntelliJ. It required Jakarta EE 9.1 instead of EE9, which required a minimum Java SDK of 11, not 8. I installed amazon corretto instead, and it allowed me to create a basic web app. The new issue is that I can't run the tomcat server locally. I dont think it's configuration related, for now it's due to lack of permissions, like so: `Cannot run program "/Users/.../catalina.sh" (in directory "/Users/.../bin"): error=13, Permission denied`. It was fixed by adding execution permissions via `chmod +x /Users/.../catalina.sh`.
-- Having issues after installing and configuring Java11 amazon coretto sdk. I just needed to allow maven imports/loading, which gave me color syntax and intellisense. 
+- Having issues after installing and configuring Java11 amazon coretto sdk. I just needed to allow maven imports/loading, which gave me color syntax and intellisense. Switching to java sdk 21 from oracle opensdk. Deleted amazon coretto, restarted the whole project, now the servlet is being initialized, all using webservlet annotations.
 
 ## 2023-10-13
 
