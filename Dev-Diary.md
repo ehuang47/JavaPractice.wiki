@@ -1,9 +1,10 @@
 ## 2023-10-13
 
-- Downloading [apache tomcat](https://tomcat.apache.org/download-10.cgi) and [verifying keys](https://www.apache.org/info/verification.html). Downloaded binary core zip, pga, and sha512. Then installing GNU tool suite. 
-- First, verify signature (extension `.asc`) via `gpg --verify core-binary-zip.asc core-binary-zip`. This imported the public key for me, but said it wasn't a trusted signature. So I have to confirm that this public key was created by the actual owner.
-- Use `gpg --fingerprint keyName` and check the output to verify the creator.
-- Next we compute the checksum of the downloaded binary file, using `shasum -a 512 core-binary-zip`. It should have the exact same output as the sha512 file we downloaded. We can use bash scripts to compare them, like `diff  <(echo "$string1" ) <(echo "$string2")`, as explained [here](https://stackoverflow.com/questions/454427/string-difference-in-bash).
+- Downloading [apache tomcat](https://tomcat.apache.org/download-10.cgi) and [verifying keys](https://www.apache.org/info/verification.html). Downloaded binary core zip, pga, and sha512. Then I needed to install the GNU tool suite to access `gpg` terminal commands. 
+- First, verify signature (extension `.asc`) via `gpg --verify apache-tomcat-10.0.27.zip.asc apache-tomcat-10.0.27.zip`. One time, this imported the public key for me automatically, but said the key is not certified with a trusted signature. 
+  - Alternatively, if it does not find a public key, use `gpg --keyserver pgpkeys.mit.edu --recv-key somePublicKey`, where somePublicKey comes from the beginning of the `KEYS.txt` file. Right above the key owner's name and uid, should be a line with `pub   4096R/2F6059E7 2009-09-18`, which in this case, `2F6059E7` is the key.
+- We then confirm that this public key was created by the actual owner. Use `gpg --fingerprint keyName` and check the output to verify the creator. I do not understand the output honestly, and how to contact or do the trust path.
+- Next we compute the checksum of the downloaded binary file, using `shasum -a 512 apache-tomcat-10.0.27.zip`. It should have the exact same output as the `apache-tomcat-10.0.27.zip.sha512` file we downloaded, which can be checked via `cat`. We can use bash scripts to compare them, like `diff  <(echo "$string1" ) <(echo "$string2")`, as explained [here](https://stackoverflow.com/questions/454427/string-difference-in-bash).
 
 ## 2023-10-02
 
