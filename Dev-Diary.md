@@ -1,3 +1,10 @@
+## 2023-10-13
+
+- Downloading [apache tomcat](https://tomcat.apache.org/download-10.cgi) and [verifying keys](https://www.apache.org/info/verification.html). Downloaded binary core zip, pga, and sha512. Then installing GNU tool suite. 
+- First, verify signature (extension `.asc`) via `gpg --verify core-binary-zip.asc core-binary-zip`. This imported the public key for me, but said it wasn't a trusted signature. So I have to confirm that this public key was created by the actual owner.
+- Use `gpg --fingerprint keyName` and check the output to verify the creator.
+- Next we compute the checksum of the downloaded binary file, using `shasum -a 512 core-binary-zip`. It should have the exact same output as the sha512 file we downloaded. We can use bash scripts to compare them, like `diff  <(echo "$string1" ) <(echo "$string2")`, as explained [here](https://stackoverflow.com/questions/454427/string-difference-in-bash).
+
 ## 2023-10-02
 
 - When creating lazy singletons, the instance field is volatile, preventing thread-local caching and thus allowing many threads to see the correct initialized instance. The getter checks for null, but also uses the `synchronized (LazySingleton.class)` block to check and instantiate it. 
