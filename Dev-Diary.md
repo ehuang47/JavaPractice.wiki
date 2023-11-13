@@ -1,3 +1,10 @@
+## 2023-11-12
+
+- Starting the quiz app, configuring using a new template (Spring initalizer), where I ticked the Spring Web dependency. Other dependencies are manually added through the pom.xml (using the reference), and I just rebuild/package. lombok is really useful, spring-boot-starter-tomcat with tomcat-embed-jasper are both really useful (both arent needed unless i want to deploy in separate tomcat container not embedded), and the jasper helps with processing JSP. There's the jstl dependency for its syntax and mysql-connector-java as the driver to connect locally. The spring-boot-starter-data-jdbc helps with row mapping and setting up configs to keep my DAOs cleaner.
+- With JSP "partials", it seems like it's not a 1:1 copy the code into the other templates. Even with duplicate html/head/title/body tags, it kind of knows where to place the contents.
+- ${} vs request.getAttribute, is a matter of using scriptlets with Java code (discouraged) versus population from the controllers.
+- For now, not used to not being able to have a FK reference to a "list of entities", where instead i just need that reference to have a pointer back to the parent entity. Then do 2 separate queries to populate the lists.
+
 ## 2023-10-16
 
 - Having issues with setting up Tomcat with IntelliJ. It required Jakarta EE 9.1 instead of EE9, which required a minimum Java SDK of 11, not 8. I installed amazon corretto instead, and it allowed me to create a basic web app. The new issue is that I can't run the tomcat server locally. I dont think it's configuration related, for now it's due to lack of permissions, like so: `Cannot run program "/Users/.../catalina.sh" (in directory "/Users/.../bin"): error=13, Permission denied`. It was fixed by adding execution permissions via `chmod +x /Users/.../catalina.sh`.
