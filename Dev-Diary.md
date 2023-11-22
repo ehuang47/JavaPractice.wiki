@@ -1,3 +1,7 @@
+## 2023-11-21
+
+- Ran into issues with processing JSP files for a couple hours. Navigating to jsp pages that used JSTL core lib <taglib> would trigger server errors like `java.lang.ClassNotFoundException: javax.servlet.jsp.tagext.TagLibraryValidator`. To fix it, refer to the explanations here [JSTL dependency issues](https://stackoverflow.com/questions/4928271/how-to-install-jstl-it-fails-with-the-absolute-uri-cannot-be-resolved-or-java/4928309#4928309). Basically, with Tomcat 10.1.x, I must make sure im using the correct url for the jsp <taglib>, and add the JSP 3.0 dependencies for jstl-api + jstl.
+
 ## 2023-11-12
 
 - Starting the quiz app, configuring using a new template (Spring initalizer), where I ticked the Spring Web dependency. Other dependencies are manually added through the pom.xml (using the reference), and I just rebuild/package. lombok is really useful, spring-boot-starter-tomcat with tomcat-embed-jasper are both really useful (both arent needed unless i want to deploy in separate tomcat container not embedded), and the jasper helps with processing JSP. There's the jstl dependency for its syntax and mysql-connector-java as the driver to connect locally. The spring-boot-starter-data-jdbc helps with row mapping and setting up configs to keep my DAOs cleaner.
