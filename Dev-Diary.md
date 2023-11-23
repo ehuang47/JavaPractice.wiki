@@ -1,6 +1,6 @@
 ## 2023-11-21
 
-- Ran into issues with processing JSP files for a couple hours. Navigating to jsp pages that used JSTL core lib <taglib> would trigger server errors like `java.lang.ClassNotFoundException: javax.servlet.jsp.tagext.TagLibraryValidator`. To fix it, refer to the explanations here [JSTL dependency issues](https://stackoverflow.com/questions/4928271/how-to-install-jstl-it-fails-with-the-absolute-uri-cannot-be-resolved-or-java/4928309#4928309). Basically, with Tomcat 10.1.x, I must make sure im using the correct url for the jsp <taglib>, and add the JSP 3.0 dependencies for jstl-api + jstl.
+- Ran into issues with processing JSP files for a couple hours. Navigating to jsp pages that used JSTL core lib <taglib> would trigger server errors like `java.lang.ClassNotFoundException: javax.servlet.jsp.tagext.TagLibraryValidator`. To fix it, refer to the explanations here [JSTL dependency issues](https://stackoverflow.com/questions/4928271/how-to-install-jstl-it-fails-with-the-absolute-uri-cannot-be-resolved-or-java/4928309#4928309). Basically, with Tomcat 10.1.x, I must make sure im using the correct url for the jsp <taglib>, and add the JSP 3.0 dependencies for jstl-api + jstl. Then, a repackage/install, and even reload of maven project, fixes the issue.
 
 ## 2023-11-12
 
